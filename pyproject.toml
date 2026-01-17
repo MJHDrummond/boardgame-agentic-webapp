@@ -1,0 +1,20 @@
+[project]
+name = "boardgame-agentic-webapp"
+version = "0.1.0"
+description = "FastAPI app storing boardgames with PostgreSQL and a simple Jinja2 UI"
+requires-python = ">=3.9"
+
+[project.dependencies]
+fastapi = "^0.95.0"
+uvicorn = {extras = ["standard"], version = "^0.22.0"}
+sqlmodel = "^0.0.8"
+jinja2 = "^3.1.2"
+python-dotenv = "^1.0.0"
+psycopg2-binary = "^2.9.6"
+alembic = "^1.11.1"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0","httpx>=0.25.0"]
+
+[tool.uv]
+# uv will install from pyproject

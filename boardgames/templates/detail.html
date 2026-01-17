@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>{{ game.title if game else "Not found" }} - Boardgames</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Boardgames</a></h1>
+    </header>
+    <main>
+      {% if game %}
+        <article>
+          <h2>{{ game.title }}</h2>
+          <p><strong>Players:</strong> {{ game.min_players or "?" }} - {{ game.max_players or "?" }}</p>
+          {% if game.play_time_minutes %}
+            <p><strong>Play time:</strong> {{ game.play_time_minutes }} minutes</p>
+          {% endif %}
+          {% if game.year %}
+            <p><strong>Year:</strong> {{ game.year }}</p>
+          {% endif %}
+          {% if game.description %}
+            <section><p>{{ game.description }}</p></section>
+          {% endif %}
+        </article>
+      {% else %}
+        <p>Game not found.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>

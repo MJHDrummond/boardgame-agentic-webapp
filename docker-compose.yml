@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: boardgame
+      POSTGRES_PASSWORD: boardgamepass
+      POSTGRES_DB: db_boardgame_webapp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql+psycopg2://boardgame:boardgamepass@postgres:5432/db_boardgame_webapp
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
