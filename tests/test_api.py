@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 from boardgames.main import app
 from boardgames.db import init_db, engine
-from sqlmodel import Session
+from sqlmodel import Session, select
 from boardgames.models import BoardGame
 
 client = TestClient(app)
